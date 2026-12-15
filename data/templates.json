@@ -1,0 +1,58 @@
+[
+  {
+    "id": "101",
+    "name": "示例模板 01 · 通用安防",
+    "keys": [
+      "person_crossover",
+      "person_intrusion",
+      "person_gathering",
+      "person_fall",
+      "helmet_wearing",
+      "reflective_vest",
+      "smoke_detection",
+      "fire_detection",
+      "phone_use",
+      "sleep_on_duty",
+      "off_duty",
+      "foreign_object"
+    ],
+    "created_at": "2026-01-05T09:00:00",
+    "updated_at": "2026-01-05T09:00:00"
+  },
+  {
+    "id": "102",
+    "name": "示例模板 02 · 安全生产",
+    "keys": [
+      "helmet_wearing",
+      "reflective_vest",
+      "mask_wearing",
+      "smoke_detection",
+      "fire_detection",
+      "person_intrusion",
+      "person_gathering",
+      "sleep_on_duty",
+      "off_duty",
+      "phone_use",
+      "temperature_abnormal",
+      "water_level"
+    ],
+    "created_at": "2026-01-05T09:05:00",
+    "updated_at": "2026-01-05T09:05:00"
+  },
+  {
+    "id": "103",
+    "name": "示例模板 03 · 园区综合",
+    "keys": [
+      "vehicle_plate",
+      "vehicle_count",
+      "illegal_parking",
+      "crowd_flow",
+      "face_recognition",
+      "person_crossover",
+      "person_fall",
+      "foreign_object"
+    ],
+    "created_at": "2026-01-05T09:10:00",
+    "updated_at": "2026-01-05T09:10:00"
+  }
+]
