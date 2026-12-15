@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>授权工具 · 设备与授权</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231976d2'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="static/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-name">授权工具</span>
+    <span class="brand-divider">/</span>
+    <span class="brand-module">授权模块</span>
+  </div>
+  <div class="top-right">
+    <span class="status-pill" id="workbench-pill">本机扫描 · 未开始</span>
+    <span class="status-pill subtle">独立运行 · 本地部署</span>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="tabs" aria-label="授权模块导航">
+    <button class="tab is-on" data-tab="device">
+      <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="2.6" y="3.4" width="12.8" height="11.2" rx="2.2"/><rect x="6" y="6.6" width="6" height="4.8" rx="1"/><path d="M6.4 16.4h5.2"/></svg>
+      设备
+    </button>
+    <button class="tab" data-tab="algorithm">
+      <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M6.6 4.6h8.6M6.6 9h8.6M6.6 13.4h8.6"/><circle cx="3.1" cy="4.6" r="1.15"/><circle cx="3.1" cy="9" r="1.15"/><circle cx="3.1" cy="13.4" r="1.15"/></svg>
+      算法
+    </button>
+    <button class="tab" data-tab="template">
+      <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="2.6" y="3.6" width="12.8" height="10.8" rx="2.2"/><path d="M6.4 6.2v5.6M9 6.2v5.6M11.6 6.2v5.6"/></svg>
+      算法模板
+    </button>
+    <button class="tab" data-tab="menu">
+      <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="2.6" y="2.6" width="5.4" height="5.4" rx="1.4"/><rect x="10" y="2.6" width="5.4" height="5.4" rx="1.4"/><rect x="2.6" y="10" width="5.4" height="5.4" rx="1.4"/><rect x="10" y="10" width="5.4" height="5.4" rx="1.4"/></svg>
+      界面
+    </button>
+    <button class="tab" data-tab="auth">
+      <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2.4l5.6 2.1v4.7c0 3.1-2.2 5.4-5.6 6.4-3.4-1-5.6-3.3-5.6-6.4V4.5L9 2.4z"/><path d="M6.6 8.9l1.9 1.9 3.2-3.4"/></svg>
+      授权
+    </button>
+  </nav>
+
+  <main class="stage">
+    <!-- ================= 设备 ================= -->
+    <section class="panel is-on" id="panel-device">
+      <div class="panel-head">
+        <div>
+          <h2>设备</h2>
+          <p class="muted">仅加载本地虚构演示设备，不会扫描网络或连接设备。</p>
+        </div>
+        <div class="head-actions">
+          <span class="hint" id="scan-status"></span>
+          <button class="btn ghost" id="scan-cancel" type="button" hidden>取消扫描</button>
+          <button class="btn primary" id="start-scan" type="button">开始扫描</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title-row">
+          <h3>扫描设置</h3>
+          <span class="hint" id="iface-hint"></span>
+        </div>
+        <div class="field-row">
+          <div class="combo">
+            <select id="iface-select"></select>
+          </div>
+          <div class="combo grow">
+            <input id="scan-cidr" placeholder="IP 范围：192.0.2.0/24 或 192.0.2.20-60" autocomplete="off">
+          </div>
+          <button class="btn ghost" id="save-scan" type="button">保存</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title-row">
+          <h3>本地文件解析</h3>
+          <span class="hint" id="import-hint">支持导入演示 JSON / CSV / TXT；不支持设备协议文件。</span>
+        </div>
+        <div class="file-row">
+          <div class="path-box">
+            <input id="file-path" placeholder="文件路径" autocomplete="off">
+            <button class="path-pick" id="pick-file" type="button" title="选择本地文件" aria-label="选择本地文件">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 6.4A1.9 1.9 0 014.9 4.5h2.4l1.5 1.8h6.3a1.9 1.9 0 011.9 1.9v5.4a1.9 1.9 0 01-1.9 1.9H4.9A1.9 1.9 0 013 13.6V6.4z"/></svg>
+            </button>
+          </div>
+          <button class="btn mint" id="parse-file" type="button">解析</button>
+          <input type="file" id="file-input" accept=".bin,.json,.csv,.txt,.tsv,.log,.dat" hidden>
+        </div>
+        <p class="hint" id="parse-result" style="margin:8px 0 0"></p>
+      </div>
+
+      <div class="card">
+        <div class="card-title-row">
+          <h3>设备操作（模拟）</h3>
+          <span class="hint" id="device-count-hint"></span>
+        </div>
+        <div class="field-row">
+          <div class="combo grow">
+            <input id="device-ip-input" list="device-ip-list" placeholder="点选下方设备，或粘贴 IP（逗号/换行分隔）" autocomplete="off">
+            <datalist id="device-ip-list"></datalist>
+          </div>
+          <button class="btn primary" id="export-device" type="button">查看演示信息</button>
+          <button class="btn ghost" id="refresh-devices" type="button">刷新台账</button>
+        </div>
+        <div class="quick-chips" id="device-chips"></div>
+        <div class="op-row" id="remote-ops" hidden>
+          <span class="op-label">选中 <b id="op-ip">—</b>：</span>
+          <button class="btn ghost small" data-op="net-get" type="button">模拟读取网络配置</button>
+          <button class="btn ghost small" data-op="restart" type="button">模拟重启服务</button>
+          <button class="btn ghost small danger" data-op="reboot" type="button">模拟重启设备</button>
+        </div>
+        <p class="hint" id="picked-hint" style="margin:6px 0 0"></p>
+      </div>
+
+      <div class="card">
+        <div class="card-title-row">
+          <h3>设备信息</h3>
+          <span class="hint" id="device-table-hint"></span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table device-table">
+            <thead>
+              <tr>
+                <th class="col-ip">IP 地址</th>
+                <th class="col-sn">SN</th>
+                <th class="col-mac">MAC 地址</th>
+                <th class="col-chip">芯片型号</th>
+                <th class="col-note">备注</th>
+                <th class="col-state">状态</th>
+                <th class="col-time">发现时间</th>
+                <th class="col-action">操作</th>
+              </tr>
+            </thead>
+            <tbody id="device-body"></tbody>
+          </table>
+          <div class="empty" id="device-empty">还没有设备。点「开始扫描」自动发现，或导入 .bin / JSON / CSV。</div>
+        </div>
+        <div class="table-foot">
+          <span class="foot-left">每页的行数：
+            <select id="page-size">
+              <option>7</option><option>10</option><option>20</option><option>50</option>
+            </select>
+          </span>
+          <span class="foot-right">
+            <span class="page-info" id="page-info">0-0/0</span>
+            <button class="page-btn" id="page-prev" type="button" aria-label="上一页">
+              <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M11 4.5L6.4 9 11 13.5"/></svg>
+            </button>
+            <button class="page-btn" id="page-next" type="button" aria-label="下一页">
+              <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M7 4.5L11.6 9 7 13.5"/></svg>
+            </button>
+          </span>
+        </div>
+        <p class="footnote">说明：芯片型号由设备读出不可改；SN、备注可直接编辑。</p>
+      </div>
+    </section>
+
+    <!-- ================= 算法 ================= -->
+    <section class="panel" id="panel-algorithm">
+      <div class="panel-head">
+        <div>
+          <h2>算法</h2>
+          <p class="muted">左侧勾选后点箭头添加到右侧。手打名称回车只把命中的算法筛出来、不会自动勾选；粘贴一整串名称（英文逗号分隔）再回车才会自动勾选命中的，并把拿不准的列出来让你确认。加入右侧的算法会从左侧消失，可授权数与已授权数之和始终等于算法总数。</p>
+        </div>
+      </div>
+
+      <div class="algo-layout">
+        <div class="card algo-card">
+          <div class="card-title-row">
+            <h3>可授权算法</h3>
+            <div class="toolbar">
+              <button class="link-btn" data-bulk-toggle data-side="left" type="button">全选</button>
+              <button class="link-btn" id="add-algo" type="button">新增</button>
+              <button class="link-btn danger" id="delete-algo" type="button">删除</button>
+              <span class="filter-stat" id="algo-stat" hidden></span>
+              <span class="count-badge" id="algo-total">0</span>
+            </div>
+          </div>
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="5.2"/><path d="M11.8 11.8l4 4"/></svg>
+            <input id="algo-search" placeholder="搜索算法；粘贴多个名称（英文逗号分隔）回车可批量勾选" autocomplete="off">
+            <button class="search-clear" id="algo-clear" type="button" title="清除筛选" hidden>
+              <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.8 4.8l8.4 8.4M13.2 4.8l-8.4 8.4"/></svg>
+            </button>
+          </div>
+          <div class="algo-list" id="algo-list"></div>
+        </div>
+
+        <div class="transfer">
+          <button class="transfer-btn" id="move-right" title="添加到已授权" type="button">
+            <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M7 4.2l5 4.8-5 4.8"/></svg>
+          </button>
+          <button class="transfer-btn" id="move-left" title="从已授权移除" type="button">
+            <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M11 4.2l-5 4.8 5 4.8"/></svg>
+          </button>
+        </div>
+
+        <div class="card algo-card">
+          <div class="card-title-row">
+            <h3>已授权算法</h3>
+            <div class="toolbar">
+              <button class="link-btn" data-bulk-toggle data-side="right" type="button">全选</button>
+              <button class="link-btn primary-text" id="save-template" type="button">添加为模板</button>
+              <button class="link-btn danger" id="remove-authorized" type="button">删除</button>
+              <span class="filter-stat" id="authorized-stat" hidden></span>
+              <span class="count-badge" id="authorized-total">0</span>
+            </div>
+          </div>
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="5.2"/><path d="M11.8 11.8l4 4"/></svg>
+            <input id="authorized-search" placeholder="搜索已授权算法，按回车筛选" autocomplete="off">
+            <button class="search-clear" id="authorized-clear" type="button" title="清除筛选" hidden>
+              <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.8 4.8l8.4 8.4M13.2 4.8l-8.4 8.4"/></svg>
+            </button>
+          </div>
+          <div class="algo-list" id="authorized-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 算法模板 ================= -->
+    <section class="panel" id="panel-template">
+      <div class="panel-head">
+        <div>
+          <h2>算法模板</h2>
+          <p class="muted">把常用的算法组合保存为模板，下次一键应用。</p>
+        </div>
+        <button class="btn primary" id="new-template" type="button">新增模板</button>
+      </div>
+      <div class="template-grid" id="template-grid"></div>
+      <div class="empty" id="template-empty">还没有算法模板。在「算法」页选好算法后点击「添加为模板」。</div>
+    </section>
+
+    <!-- ================= 界面 ================= -->
+    <section class="panel" id="panel-menu">
+      <div class="panel-head">
+        <div>
+          <h2>界面</h2>
+          <p class="muted">决定设备端开放的界面模块，开关状态会写进生成授权的界面功能配置。</p>
+        </div>
+        <div class="head-actions">
+          <span class="hint" id="menu-status"></span>
+          <button class="link-btn" data-menu-bulk="all" type="button">全部启用</button>
+          <button class="link-btn" data-menu-bulk="none" type="button">全部关闭</button>
+          <span class="count-badge" id="menu-total">0</span>
+        </div>
+      </div>
+      <div class="menu-grid" id="menu-grid"></div>
+    </section>
+
+    <!-- ================= 授权 ================= -->
+    <section class="panel" id="panel-auth">
+      <div class="panel-head">
+        <div>
+          <h2>授权配置</h2>
+          <p class="muted">按上方设备与算法生成授权文件，或直接下发到设备。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="config-grid">
+          <label class="field">
+            <span>授权期限</span>
+            <input type="date" id="auth-expiry" value="2099-12-31">
+          </label>
+          <label class="field">
+            <span>视频数量</span>
+            <select id="auth-videos">
+              <option>1</option><option>4</option><option selected>8</option><option>16</option><option>32</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>通道数量</span>
+            <select id="auth-channels">
+              <option>8</option><option selected>16</option><option>18</option><option>22</option><option>24</option><option>32</option><option>48</option><option>64</option>
+            </select>
+          </label>
+        </div>
+        <div class="summary-row">
+          <div class="summary-item"><span class="summary-num" id="sum-devices">0</span><span>台设备</span></div>
+          <div class="summary-item"><span class="summary-num" id="sum-algos">0</span><span>个算法</span></div>
+          <div class="summary-item"><span class="summary-num" id="sum-menus">0</span><span>个界面模块</span></div>
+        </div>
+      </div>
+
+      <div class="auth-actions">
+        <div class="card action-card">
+          <div class="action-head"><span class="step">1</span><h3>本地生成授权文件</h3></div>
+          <p class="muted">生成仅供查看的演示 JSON 文件，不可用于真实设备。</p>
+          <button class="btn primary wide" id="generate-license" type="button">本地生成授权文件</button>
+          <div class="license-result" id="license-result"></div>
+        </div>
+
+        <div class="card action-card">
+          <div class="action-head"><span class="step">2</span><h3>演示下发（不会连接设备）</h3></div>
+          <p class="muted">公开演示版不会下发文件到设备。</p>
+          <div class="push-picker" id="push-picker"></div>
+          <div class="field-row">
+            <input id="push-ip-input" placeholder="输入 IP 后回车添加">
+            <button class="btn ghost" id="add-push-ip" type="button">添加</button>
+          </div>
+          <button class="btn primary wide" id="push-license" type="button">演示下发（不会连接设备）</button>
+          <div class="push-result" id="push-result"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title-row">
+          <h3>生成记录</h3>
+          <span class="hint">最近生成的授权文件，可再次下载或选为待下发文件。</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>生成时间</th>
+                <th>授权文件</th>
+                <th>设备 / 算法</th>
+                <th>到期</th>
+                <th class="col-action">操作</th>
+              </tr>
+            </thead>
+            <tbody id="license-body"></tbody>
+          </table>
+          <div class="empty" id="license-empty">还没有生成记录。</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast-wrap" id="toast-wrap"></div>
+
+<!-- 新增算法（支持批量） -->
+<div class="modal-mask" id="algo-modal" hidden>
+  <div class="modal">
+    <div class="modal-head">
+      <h3>新增算法</h3>
+      <button class="icon-btn" data-close="algo-modal" type="button" aria-label="关闭">
+        <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.6 4.6l8.8 8.8M13.4 4.6l-8.8 8.8"/></svg>
+      </button>
+    </div>
+    <p class="muted" style="margin:0 0 10px">一行一个，英文标识在前、中文描述在后，用空格或逗号分隔；可一次粘贴多行批量新增。</p>
+    <div class="field">
+      <textarea id="algo-batch-text" rows="9" spellcheck="false" placeholder="smoke_detection 烟雾检测&#10;phone_use 玩手机检测&#10;helmet_wearing 安全帽佩戴检测"></textarea>
+    </div>
+    <div class="algo-batch-preview" id="algo-batch-preview"></div>
+    <div class="modal-foot">
+      <button class="btn ghost" data-close="algo-modal" type="button">取消</button>
+      <button class="btn primary" id="algo-create" type="button">确定新增</button>
+    </div>
+  </div>
+</div>
+
+<!-- 模板：添加算法 -->
+<div class="modal-mask" id="tpl-add-modal" hidden>
+  <div class="modal modal-lg">
+    <div class="modal-head">
+      <h3>添加算法<span class="modal-sub" id="tpl-add-name"></span></h3>
+      <button class="icon-btn" data-close="tpl-add-modal" type="button" aria-label="关闭">
+        <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.6 4.6l8.8 8.8M13.4 4.6l-8.8 8.8"/></svg>
+      </button>
+    </div>
+    <div class="search-box" style="margin-bottom:12px">
+      <svg class="search-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="5.2"/><path d="M11.8 11.8l4 4"/></svg>
+      <input id="tpl-add-search" placeholder="搜索算法名称或英文标识" autocomplete="off">
+    </div>
+    <div class="tpl-picker" id="tpl-add-list"></div>
+    <div class="tpl-picker-foot">
+      <span class="muted" id="tpl-add-count">已选 0 个</span>
+      <span class="hint">列在模板里的算法会被保存为该模板的内容</span>
+    </div>
+    <div class="modal-foot">
+      <button class="btn ghost" data-close="tpl-add-modal" type="button">取消</button>
+      <button class="btn primary" id="tpl-add-save" type="button">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 删除算法（逐条点删除，可搜索） -->
+<div class="modal-mask" id="algo-del-modal" hidden>
+  <div class="modal modal-sm">
+    <div class="modal-head">
+      <h3>删除算法</h3>
+      <button class="icon-btn" data-close="algo-del-modal" type="button" aria-label="关闭">
+        <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.6 4.6l8.8 8.8M13.4 4.6l-8.8 8.8"/></svg>
+      </button>
+    </div>
+    <p class="muted algo-del-tip">点击算法右侧的删除按钮，把它从算法库里移除；已加入右侧的会一并从已授权里去掉。</p>
+    <div class="search-box">
+      <svg class="search-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="5.2"/><path d="M11.8 11.8l4 4"/></svg>
+      <input id="algo-del-search" placeholder="搜索算法…" autocomplete="off">
+    </div>
+    <div class="algo-del-list" id="algo-del-list"></div>
+    <div class="modal-foot">
+      <button class="btn ghost" data-close="algo-del-modal" type="button">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- 模糊匹配候选 -->
+<div class="modal-mask" id="match-modal" hidden>
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="match-title">有名称需要确认</h3>
+      <button class="icon-btn" data-close="match-modal" type="button" aria-label="关闭">
+        <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.6 4.6l8.8 8.8M13.4 4.6l-8.8 8.8"/></svg>
+      </button>
+    </div>
+    <p class="muted match-tip">其余名称已经按完全匹配勾选在左侧；下面这些因为名字相近、重复或找不到，需要您确认一下。确认后同样勾选在左侧，再由您点右箭头加入已授权。</p>
+    <p class="match-summary" id="match-summary"></p>
+    <div id="match-body" class="match-body"></div>
+    <div class="modal-foot">
+      <button class="btn ghost" data-close="match-modal" type="button">全部跳过</button>
+      <button class="btn primary" id="match-apply" type="button">确认并勾选</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- 远程网络配置 -->
+<div class="modal-mask" id="net-modal" hidden>
+  <div class="modal modal-wide">
+    <div class="modal-head">
+      <h3>网络配置 · <span id="net-ip">—</span></h3>
+      <button class="icon-btn" data-close="net-modal" type="button" aria-label="关闭">
+        <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.6 4.6l8.8 8.8M13.4 4.6l-8.8 8.8"/></svg>
+      </button>
+    </div>
+    <p class="hint" id="net-current" style="margin:0 0 10px">正在读取设备当前网络参数…</p>
+    <div class="net-form">
+      <label>模式
+        <select id="net-mode">
+          <option value="static">静态 IP</option>
+          <option value="dhcp">DHCP 自动获取</option>
+        </select>
+      </label>
+      <label>网卡<input id="net-iface" placeholder="eth0" autocomplete="off"></label>
+      <label>IP / 掩码<input id="net-ipcidr" placeholder="192.0.2.50/24" autocomplete="off"></label>
+      <label>网关<input id="net-gateway" placeholder="192.0.2.1" autocomplete="off"></label>
+      <label class="span-2">DNS<input id="net-dns" placeholder="114.114.114.114,8.8.8.8" autocomplete="off"></label>
+    </div>
+    <div class="modal-foot">
+      <button class="btn ghost" data-close="net-modal" type="button">关闭</button>
+      <button class="btn primary" id="net-apply" type="button">应用配置</button>
+    </div>
+  </div>
+</div>
+
+<script src="static/app.js"></script>
+</body>
+</html>
+
