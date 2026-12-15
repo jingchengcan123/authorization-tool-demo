@@ -1,0 +1,31 @@
+[
+  {
+    "ip": "192.0.2.24",
+    "sn": "SN-DEMO-0002",
+    "mac": "001122334477",
+    "chip": "SOC-A",
+    "model": "",
+    "note": "演示设备 A",
+    "hostname": "device-a",
+    "online": true,
+    "deploy_status": "deployed",
+    "vendor": "演示厂商",
+    "first_seen_at": "2026-01-01 09:00:00",
+    "updated_at": "2026-01-01 09:00:00"
+  },
+  {
+    "ip": "192.0.2.28",
+    "sn": "SN-DEMO-0001",
+    "mac": "001122334455",
+    "chip": "SOC-B",
+    "model": "",
+    "note": "演示设备 B",
+    "hostname": "device-b",
+    "online": true,
+    "deploy_status": "pending",
+    "vendor": "演示厂商",
+    "first_seen_at": "2026-01-01 09:00:00",
+    "updated_at": "2026-01-01 09:00:00"
+  }
+]
+
