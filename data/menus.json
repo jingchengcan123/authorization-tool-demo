@@ -1,0 +1,63 @@
+[
+  {
+    "Key": "overview",
+    "Desc": "首页总览",
+    "Selected": true
+  },
+  {
+    "Key": "live_monitor",
+    "Desc": "实时监控",
+    "Selected": true
+  },
+  {
+    "Key": "alarm_center",
+    "Desc": "告警中心",
+    "Selected": true
+  },
+  {
+    "Key": "device_manage",
+    "Desc": "设备管理",
+    "Selected": true
+  },
+  {
+    "Key": "rule_config",
+    "Desc": "规则配置",
+    "Selected": true
+  },
+  {
+    "Key": "linkage_control",
+    "Desc": "联动控制",
+    "Selected": false
+  },
+  {
+    "Key": "report_stats",
+    "Desc": "统计报表",
+    "Selected": true
+  },
+  {
+    "Key": "map_view",
+    "Desc": "地图视图",
+    "Selected": false
+  },
+  {
+    "Key": "smart_analysis",
+    "Desc": "智能分析",
+    "Selected": false
+  },
+  {
+    "Key": "audit_log",
+    "Desc": "日志审计",
+    "Selected": true
+  },
+  {
+    "Key": "system_settings",
+    "Desc": "系统设置",
+    "Selected": true
+  },
+  {
+    "Key": "user_manual",
+    "Desc": "用户手册",
+    "Selected": true
+  }
+]
+
